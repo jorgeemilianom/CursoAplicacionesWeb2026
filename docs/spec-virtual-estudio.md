@@ -1,5 +1,16 @@
 # Especificación Funcional – Plataforma Jurídica con IA
 
+> **Orden de lectura:** después de leer y ejecutar esta especificación funcional, se deberá
+> continuar con [`virtual-estudio-doctor-ia.md`](./virtual-estudio-doctor-ia.md).
+> Ese documento define el comportamiento de Doctor IA para producir respuestas breves,
+> enfocadas y sin información inventada. Si existe una contradicción sobre el comportamiento
+> del asistente jurídico, prevalecen sus reglas específicas.
+>
+> Luego se deberá leer y ejecutar
+> [`virtual-estudio-diseno-visual.md`](./virtual-estudio-diseno-visual.md). Ese documento
+> define el diseño visual, la experiencia responsive y el carrusel fotográfico de la página
+> principal antes de implementar componentes visuales.
+
 ## 1. Objetivo del Sistema
 
 Desarrollar una plataforma web jurídica que permita a usuarios consultar información legal, acceder a documentos jurídicos y analizar contratos mediante inteligencia artificial.
@@ -94,6 +105,7 @@ Responsabilidades técnicas adicionales:
 * base de datos relacional (por ejemplo PostgreSQL) para contenido jurídico, categorías y usuarios
 * consumo de servicios de IA/OCR mediante APIs externas o microservicios internos
 * gestión de sesiones temporales para contratos privados sin persistencia automática
+* conexión temporal a OpenAI mediante una API key personal aportada por cada usuario
 * implementación de seguridad web básica (TLS, autenticación, autorización, protección CSRF/XSS)
 
 ---
@@ -404,6 +416,51 @@ Al cerrar sesión o abandonar la plataforma:
 
 ---
 
+### F4.6 Conexión Personal con OpenAI
+
+Cada usuario deberá utilizar su propia API key de OpenAI para consumir únicamente su saldo personal.
+
+El sistema deberá:
+
+1. solicitar exclusivamente la API key personal
+2. enviar la clave al backend mediante una conexión segura
+3. validar la clave con OpenAI antes de habilitar Doctor IA
+4. conservar la clave únicamente en memoria temporal
+5. evitar guardarla en archivos, base de datos o `localStorage`
+6. permitir eliminarla manualmente mediante la acción **Borrar clave ahora**
+7. eliminarla automáticamente al cerrar la vista o vencer el plazo de seguridad
+
+El formulario no deberá solicitar el correo electrónico ni la contraseña de OpenAI.
+
+---
+
+### F4.7 Modal de Seguridad y Vencimiento
+
+Después de validar la API key, el sistema mostrará un modal de seguridad.
+
+El modal deberá:
+
+* informar que la clave es temporal
+* mostrar una cuenta regresiva visible de 5 minutos
+* incluir la acción **Entendido** para continuar
+* incluir la acción **Borrar clave ahora** para eliminarla inmediatamente
+
+El chat deberá mostrar también el tiempo restante y permitir volver a abrir el modal.
+
+El vencimiento será absoluto: enviar mensajes no reiniciará el contador. Al finalizar los 5 minutos, la clave se eliminará de la memoria y el usuario deberá ingresarla nuevamente para continuar.
+
+---
+
+### F4.8 Comportamiento Controlado de Doctor IA
+
+Doctor IA deberá responder de manera breve, enfocada y orientativa. No deberá inventar cláusulas, normas, fechas ni hechos.
+
+Las reglas detalladas, el prompt base y los casos de prueba se encuentran en la especificación específica de Doctor IA:
+
+* [`virtual-estudio-doctor-ia.md`](./virtual-estudio-doctor-ia.md)
+
+---
+
 ## Módulo 5 – Detección de Cláusulas Riesgosas
 
 ### F5.1 Auditoría Contractual
@@ -506,7 +563,7 @@ El informe será generado temporalmente y no persistirá automáticamente salvo 
 
 La plataforma deberá cumplir requisitos no funcionales claros para sostener el funcionamiento operativo.
 
-* Seguridad: cifrado TLS, control de acceso RBAC, validación de entrada, protección CSRF/XSS y manejo seguro de archivos cargados.
+* Seguridad: cifrado TLS, control de acceso RBAC, validación de entrada, protección CSRF/XSS, manejo seguro de archivos cargados y tratamiento temporal de API keys personales sin persistencia.
 * Privacidad: no almacenar contratos privados de usuarios por defecto, eliminar datos temporales al cerrar sesión o terminar la sesión, y evitar exportar información sensible sin confirmación.
 * Rendimiento: carga inicial de páginas en menos de 2 segundos, búsqueda en glosario y biblioteca en menos de 1 segundo, tiempos de respuesta de análisis IA orientados a la experiencia de uso (<15 segundos para respuestas breves).
 * Escalabilidad: separación entre frontend y backend, servicios desacoplados para IA/OCR, y posibilidad de escalar componentes según demanda.
@@ -521,6 +578,8 @@ Se definirá un criterio de aceptación mínimo para cada módulo y función cr�
 * Biblioteca de Documentos: el usuario puede ver documentos disponibles, filtrar por categoría/fecha y descargar archivos autorizados.
 * Panel Administrativo: administradores y editores pueden autenticarse y realizar operaciones CRUD correspondientes a su rol.
 * Chatbot Jurídico con IA: el usuario puede cargar un documento, recibir un análisis contextual y hacer preguntas sobre obligaciones y cláusulas.
+* Conexión Personal con OpenAI: el usuario puede validar su API key, visualizar el contador de 5 minutos y eliminar la clave manualmente. El sistema la descarta automáticamente al vencer el plazo sin persistirla.
+* Control de Respuestas: Doctor IA cumple las reglas y los casos de prueba definidos en [`virtual-estudio-doctor-ia.md`](./virtual-estudio-doctor-ia.md).
 * Detección de Cláusulas Riesgosas: la plataforma muestra nivel de riesgo, fragmentos identificados y recomendaciones orientativas.
 * OCR: los archivos escaneados se procesan automáticamente cuando no contienen texto legible, y el sistema informa calidad insuficiente.
 * Exportación PDF: el usuario puede generar y descargar un informe de análisis contractual con información relevante y advertencia legal.
@@ -536,6 +595,7 @@ Inicio
  ├── Glosario Jurídico
  ├── Biblioteca de Documentos
  ├── Analizador de Contratos con IA
+ │      └── Conexión temporal con API key personal
  └── Login
         └── Panel Administrativo
 ```
@@ -558,6 +618,20 @@ Detección de cláusulas riesgosas
 Visualización del resultado
         ↓
 Exportación PDF (opcional)
+```
+
+### Flujo de conexión temporal con OpenAI
+
+```txt
+Usuario ingresa su API key personal
+        ↓
+Validación segura mediante backend
+        ↓
+Modal de seguridad con contador de 5 minutos
+        ↓
+Uso temporal de Doctor IA
+        ↓
+Eliminación manual o automática de la API key
 ```
 
 ---
@@ -594,6 +668,7 @@ El sistema deberá:
 * utilizar procesamiento temporal
 * eliminar contexto contractual luego de la sesión
 * minimizar persistencia de datos sensibles
+* no almacenar API keys personales en archivos, base de datos o localStorage
 
 ---
 
@@ -620,6 +695,8 @@ Casos previstos:
 * error de autenticación
 * fallo temporal del sistema
 * error del servicio IA
+* API key ausente o inválida
+* API key eliminada por vencimiento de seguridad
 * archivo excede tamaño permitido
 
 Ejemplos de mensajes:
@@ -631,6 +708,10 @@ Ejemplos de mensajes:
 > "El análisis no pudo completarse. Intente nuevamente."
 
 > "Debe iniciar sesión para acceder a esta función."
+
+> "No se pudo validar la API key. Revise que sea correcta."
+
+> "La API key se eliminó automáticamente después de 5 minutos por seguridad."
 
 ---
 
@@ -678,5 +759,9 @@ interpretación orientativa de cláusulas
 detección de cláusulas potencialmente riesgosas
 lenguaje jurídico simplificado
 asistencia contextual sobre documentos analizados
+
+Las reglas específicas para limitar respuestas imprecisas, extensas o fuera de alcance se definen en:
+
+[`virtual-estudio-doctor-ia.md`](./virtual-estudio-doctor-ia.md)
 
 Doctor IA tendrá un enfoque pedagógico y orientativo, aclarando que sus respuestas no reemplazan asesoramiento jurídico profesional.
