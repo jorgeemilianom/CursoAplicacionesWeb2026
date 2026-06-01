@@ -11,6 +11,11 @@
 > define el diseño visual, la experiencia responsive y el carrusel fotográfico de la página
 > principal antes de implementar componentes visuales.
 
+> **Regla de ejecución:** implementar únicamente lo definido en este documento. No inventar
+> funcionalidades, textos, dependencias ni decisiones de diseño. Si falta información
+> imprescindible, solicitar una aclaración antes de continuar. No avanzar al siguiente
+> documento hasta completar y verificar esta fase.
+
 ## 1. Objetivo del Sistema
 
 Desarrollar una plataforma web jurídica que permita a usuarios consultar información legal, acceder a documentos jurídicos y analizar contratos mediante inteligencia artificial.

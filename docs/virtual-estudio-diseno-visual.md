@@ -5,6 +5,11 @@
 > [`virtual-estudio-doctor-ia.md`](./virtual-estudio-doctor-ia.md).
 > Completa la secuencia de especificaciones necesarias para construir Virtual Estudio.
 
+> **Regla de ejecución:** implementar únicamente lo definido en este documento. No inventar
+> funcionalidades, textos, dependencias ni decisiones de diseño. Si falta información
+> imprescindible, solicitar una aclaración antes de continuar. No considerar completa esta
+> fase hasta implementar y verificar todos sus requisitos.
+
 ## 1. Objetivo
 
 Definir una identidad visual clara, profesional y accesible para Virtual Estudio.

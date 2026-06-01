@@ -5,6 +5,11 @@
 > se deberá leer y ejecutar [`virtual-estudio-diseno-visual.md`](./virtual-estudio-diseno-visual.md)
 > para implementar la experiencia visual de Virtual Estudio.
 
+> **Regla de ejecución:** implementar únicamente lo definido en este documento. No inventar
+> funcionalidades, textos, dependencias ni decisiones de diseño. Si falta información
+> imprescindible, solicitar una aclaración antes de continuar. No avanzar al siguiente
+> documento hasta completar y verificar esta fase.
+
 ## 1. Objetivo
 
 Mejorar la precisión del asistente jurídico Doctor IA para evitar respuestas extensas, ambiguas o alejadas de la consulta del usuario.
