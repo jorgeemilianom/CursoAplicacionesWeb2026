@@ -149,6 +149,22 @@ const teoria = [
     tipo: 'teoria',
     icono: '🪝',
   },
+  {
+    id: 'teoria-tipos-de-web',
+    titulo: 'Tipos de Productos Web',
+    descripcion: 'CMS, Landing Page, Página Web, Web App, SPA, PWA y Micro-FrontEnd: qué son, cuándo usarlos y qué tecnologías aplican.',
+    etiquetas: ['Arquitectura', 'SPA', 'PWA', 'Micro-FrontEnd'],
+    tipo: 'teoria',
+    icono: '🌐',
+  },
+  {
+    id: 'teoria-seniority',
+    titulo: 'Niveles de Seniority',
+    descripcion: 'Trainee, Jr, SSR y SR: qué se espera en cada nivel, cómo diferenciarte y qué impulsa el crecimiento en la carrera de desarrollo.',
+    etiquetas: ['Carrera', 'Seniority', 'Junior', 'Senior'],
+    tipo: 'teoria',
+    icono: '📈',
+  },
 ]
 
 const tipoLabel = {

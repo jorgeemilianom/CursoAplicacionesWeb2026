@@ -1,0 +1,19 @@
+---
+import Snake from '../../apps/vue-snake/Snake.vue'
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Snake | Vue + Astro</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #0f172a; }
+    </style>
+  </head>
+  <body>
+    <Snake client:only="vue" />
+  </body>
+</html>

@@ -38,6 +38,8 @@ import TeoriaTypeScript from './react-pages/teoria/TeoriaTypeScript'
 import TeoriaContextAPI from './react-pages/teoria/TeoriaContextAPI'
 import TeoriaReactRouter from './react-pages/teoria/TeoriaReactRouter'
 import TeoriaCustomHooks from './react-pages/teoria/TeoriaCustomHooks'
+import TeoriaTiposDeWeb from './react-pages/teoria/TeoriaTiposDeWeb'
+import TeoriaSeniority from './react-pages/teoria/TeoriaSeniority'
 import ReactRouterDemo from './apps/react-router-demo/ReactRouterDemo'
 import CustomHooks from './apps/custom-hooks/CustomHooks'
 import ContactosBugueados from './apps/contactos-bugueados/ContactosBugueados'
@@ -94,6 +96,8 @@ function App() {
           <Route path="/docs/teoria-context-api" element={<TeoriaContextAPI />} />
           <Route path="/docs/teoria-react-router" element={<TeoriaReactRouter />} />
           <Route path="/docs/teoria-custom-hooks" element={<TeoriaCustomHooks />} />
+          <Route path="/docs/teoria-tipos-de-web" element={<TeoriaTiposDeWeb />} />
+          <Route path="/docs/teoria-seniority" element={<TeoriaSeniority />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

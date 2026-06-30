@@ -132,6 +132,22 @@ const apps = [
     etiquetas: ['React', 'Proyectos', 'Portfolio'],
     modulo: '06',
   },
+  {
+    id: 'vue-snake',
+    titulo: 'Snake',
+    descripcion: 'El clásico Snake implementado en Vue 3. Practicá ref, computed, watch y lifecycle hooks con un juego de reflejos que sube de velocidad.',
+    etiquetas: ['Vue', 'ref', 'computed', 'watch', 'Juego'],
+    modulo: '07',
+    astro: true,
+  },
+  {
+    id: 'vue-atrapa-estrellas',
+    titulo: 'Atrapa Estrellas',
+    descripcion: 'Tocá las estrellas y esquivá los meteoritos antes de que se acabe el tiempo. Primer ejemplo de Vue 3 con Composition API en Astro.',
+    etiquetas: ['Vue', 'ref', 'computed', 'Juego'],
+    modulo: '07',
+    astro: true,
+  },
 ]
 
 function AppsIndex() {
@@ -146,33 +162,42 @@ function AppsIndex() {
       </div>
 
       <div className="apps-index__grilla">
-        {apps.map((app) => (
-          app.disponible === false ? (
+        {apps.map((app) => {
+          const etiquetas = (
+            <div className="app-card__etiquetas">
+              {app.etiquetas.map((e) => (
+                <span key={e} className="app-card__etiqueta">{e}</span>
+              ))}
+            </div>
+          )
+          if (app.disponible === false) return (
             <div key={app.id} className="app-card app-card--proximamente">
               <div className="app-card__modulo">Proximamente</div>
               <h2 className="app-card__titulo">{app.titulo}</h2>
               <p className="app-card__descripcion">{app.descripcion}</p>
-              <div className="app-card__etiquetas">
-                {app.etiquetas.map((e) => (
-                  <span key={e} className="app-card__etiqueta">{e}</span>
-                ))}
-              </div>
+              {etiquetas}
               <span className="app-card__ir">Disponible pronto</span>
             </div>
-          ) : (
+          )
+          if (app.astro) return (
+            <a key={app.id} href={`/apps/${app.id}`} className="app-card">
+              <div className="app-card__modulo">Modulo {app.modulo}</div>
+              <h2 className="app-card__titulo">{app.titulo}</h2>
+              <p className="app-card__descripcion">{app.descripcion}</p>
+              {etiquetas}
+              <span className="app-card__ir">Ver aplicacion -&gt;</span>
+            </a>
+          )
+          return (
             <Link key={app.id} to={`/apps/${app.id}`} className="app-card">
               <div className="app-card__modulo">Modulo {app.modulo}</div>
               <h2 className="app-card__titulo">{app.titulo}</h2>
               <p className="app-card__descripcion">{app.descripcion}</p>
-              <div className="app-card__etiquetas">
-                {app.etiquetas.map((e) => (
-                  <span key={e} className="app-card__etiqueta">{e}</span>
-                ))}
-              </div>
+              {etiquetas}
               <span className="app-card__ir">Ver aplicacion -&gt;</span>
             </Link>
           )
-        ))}
+        })}
       </div>
     </div>
   )
